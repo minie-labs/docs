@@ -243,28 +243,366 @@ h1 .soft {
 .features {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 12px;
-  padding: 40px 0 24px;
+  gap: 16px;
+  padding: 48px 0 32px;
 }
 
 .feature {
-  padding: 22px 22px 24px;
-  border-radius: 16px;
-  background: var(--card);
+  display: flex;
+  flex-direction: column;
+  padding: 8px 8px 24px;
+  border-radius: 22px;
+  background: var(--ground);
+  box-shadow: 0 0 0 0.8px var(--hairline);
 }
 
 .feature h3 {
-  margin: 0 0 6px;
+  margin: 20px 16px 6px;
   font-size: 16px;
   font-weight: 600;
   letter-spacing: -0.01em;
 }
 
 .feature p {
-  margin: 0;
+  margin: 0 16px;
   max-width: 420px;
   color: var(--muted);
   font-size: 14.5px;
+}
+
+/* each feature's little picture of Mini, drawn in the page's own greys */
+
+.art {
+  position: relative;
+  height: 200px;
+  border-radius: 16px;
+  background: var(--card);
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  --line: color-mix(in srgb, var(--ink) 13%, transparent);
+  --line-strong: color-mix(in srgb, var(--ink) 30%, transparent);
+  --raised: var(--ground);
+  --lift: 0 0 0 0.6px color-mix(in srgb, var(--ink) 10%, transparent), 0 8px 24px rgba(0, 0, 0, 0.08), 0 1px 3px rgba(0, 0, 0, 0.05);
+}
+
+@media (prefers-color-scheme: dark) {
+  .art {
+    --raised: #2a2a2a;
+    --lift: 0 0 0 0.6px rgba(255, 255, 255, 0.08), 0 8px 24px rgba(0, 0, 0, 0.45);
+  }
+}
+
+.art b,
+.art small,
+.art i {
+  display: block;
+  font-style: normal;
+}
+
+/* One field: the field, a few letters in, and what's come up under it */
+
+.art-field {
+  flex-direction: column;
+  gap: 8px;
+}
+
+.mini-input {
+  display: flex;
+  align-items: center;
+  width: 72%;
+  height: 40px;
+  padding: 0 16px;
+  border-radius: 20px;
+  background: var(--raised);
+  box-shadow: var(--lift);
+  font-size: 14px;
+  color: var(--ink);
+}
+
+.mini-input .typed {
+  display: inline-block;
+  overflow: hidden;
+  white-space: nowrap;
+  max-width: 8ch;
+  animation: typing 5s steps(8) infinite;
+}
+
+.mini-input .caret {
+  width: 1.5px;
+  height: 17px;
+  margin-left: 1px;
+  background: var(--ink);
+  animation: blink 1s steps(1) infinite;
+}
+
+.mini-list {
+  width: 72%;
+  padding: 5px;
+  border-radius: 14px;
+  background: var(--raised);
+  box-shadow: var(--lift);
+}
+
+.mini-list .row {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  height: 26px;
+  padding: 0 9px;
+  border-radius: 8px;
+}
+
+.mini-list .row.on {
+  background: var(--wash);
+}
+
+.mini-list .dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 4px;
+  background: var(--line-strong);
+  flex: none;
+}
+
+.mini-list b {
+  height: 6px;
+  border-radius: 3px;
+  background: var(--line-strong);
+}
+
+.mini-list small {
+  height: 5px;
+  margin-left: auto;
+  border-radius: 3px;
+  background: var(--line);
+}
+
+@keyframes typing {
+  0% { max-width: 0; }
+  45%, 85% { max-width: 8ch; }
+  100% { max-width: 0; }
+}
+
+@keyframes blink {
+  50% { opacity: 0; }
+}
+
+/* Tabs out of the way: the strip across the top folds up out of sight, and comes back */
+
+.mini-window {
+  width: 78%;
+  height: 160px;
+  align-self: flex-end;
+  border-radius: 12px 12px 0 0;
+  background: var(--raised);
+  box-shadow: var(--lift);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.mini-window .strip {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  flex: none;
+  height: 30px;
+  padding: 0 10px;
+  border-bottom: 0.8px solid var(--line);
+  animation: fold 6s cubic-bezier(0.2, 0.8, 0.2, 1) infinite;
+}
+
+.mini-window .lights {
+  display: flex;
+  gap: 4px;
+  margin-right: 6px;
+}
+
+.mini-window .lights i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--line-strong);
+}
+
+.mini-window .tab {
+  width: 26px;
+  height: 17px;
+  border-radius: 6px;
+  background: var(--wash);
+}
+
+.mini-window .tab.on {
+  width: 64px;
+  background: var(--line);
+}
+
+.mini-window .page {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  padding: 18px 22px;
+}
+
+.mini-window .page b {
+  height: 7px;
+  border-radius: 4px;
+  background: var(--line);
+}
+
+.mini-window .page b:first-child {
+  height: 12px;
+  background: var(--line-strong);
+  margin-bottom: 4px;
+}
+
+@keyframes fold {
+  0%, 30% { margin-top: 0; opacity: 1; }
+  42%, 78% { margin-top: -31px; opacity: 0; }
+  90%, 100% { margin-top: 0; opacity: 1; }
+}
+
+/* Tasks: three sets of tabs, one in front */
+
+.art-tasks .task {
+  position: absolute;
+  left: 50%;
+  width: 62%;
+  height: 92px;
+  border-radius: 14px;
+  background: var(--raised);
+  box-shadow: var(--lift);
+  padding: 12px 14px;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--muted);
+  transition: transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.art-tasks .t3 { transform: translate(-50%, -32px) scale(0.86); opacity: 0.55; }
+.art-tasks .t2 { transform: translate(-50%, -12px) scale(0.93); opacity: 0.8; }
+.art-tasks .t1 { transform: translate(-50%, 18px); color: var(--ink); }
+
+.feature:hover .art-tasks .t3 { transform: translate(-50%, -42px) scale(0.86); }
+.feature:hover .art-tasks .t2 { transform: translate(-50%, -18px) scale(0.93); }
+
+.art-tasks .tabs {
+  display: flex;
+  gap: 5px;
+  margin-top: 12px;
+}
+
+.art-tasks .tabs i {
+  width: 34px;
+  height: 22px;
+  border-radius: 7px;
+  background: var(--wash);
+}
+
+.art-tasks .tabs i:first-child {
+  width: 70px;
+  background: var(--line);
+}
+
+/* Private by default: a page with the ad gone from it, and the count of what was blocked */
+
+.mini-page {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  width: 58%;
+  height: 160px;
+  align-self: flex-end;
+  padding: 18px 20px;
+  border-radius: 12px 12px 0 0;
+  background: var(--raised);
+  box-shadow: var(--lift);
+}
+
+.mini-page b {
+  height: 7px;
+  border-radius: 4px;
+  background: var(--line);
+}
+
+.mini-page b:first-child {
+  height: 12px;
+  background: var(--line-strong);
+  margin-bottom: 4px;
+}
+
+.mini-page .blocked {
+  height: 34px;
+  border-radius: 8px;
+  border: 1px dashed var(--line-strong);
+  background: repeating-linear-gradient(135deg, transparent 0 6px, var(--wash) 6px 7px);
+}
+
+.art-private .badge {
+  position: absolute;
+  top: 22px;
+  right: 9%;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  height: 30px;
+  padding: 0 12px 0 9px;
+  border-radius: 15px;
+  background: var(--raised);
+  box-shadow: var(--lift);
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.art-private .badge svg {
+  width: 15px;
+  height: 15px;
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.art-private .badge em {
+  font-style: normal;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.art-private .badge em::after {
+  content: "0";
+  animation: count 6s steps(1) infinite;
+}
+
+.art-private .badge em {
+  font-size: 0;
+}
+
+.art-private .badge em::after {
+  font-size: 12px;
+}
+
+@keyframes count {
+  0% { content: "3"; }
+  20% { content: "9"; }
+  40% { content: "14"; }
+  60% { content: "21"; }
+  80%, 100% { content: "27"; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .art *,
+  .art *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .art-private .badge em::after {
+    content: "27";
+  }
 }
 
 kbd {
