@@ -1,7 +1,7 @@
 # Mini's website
 
 The site for [Mini](https://github.com/minie-labs/mini), served by GitHub Pages at
-**https://minie-labs.github.io/docs/**. Plain HTML, CSS and a little JavaScript: no build step.
+**https://minibrowser.app** (GitHub Pages, from the `CNAME` file; also at minie-labs.github.io/docs, which redirects there). Plain HTML, CSS and a little JavaScript: no build step.
 
 - `index.html`: the home page.
 - `releases/`: release notes, read from GitHub's releases for minie-labs/mini as the page opens (`?n=` for how many).
