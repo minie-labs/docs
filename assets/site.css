@@ -703,7 +703,10 @@ footer a:hover {
 /* the download choice (assets/download.js): Mini's own card, over a dimmed page */
 
 dialog {
-  position: relative;
+  /* placed by assets/download.js, just above the Download button */
+  position: fixed;
+  inset: auto;
+  margin: 0;
   width: min(400px, 100% - 32px);
   padding: 22px 22px 18px;
   border: 0;

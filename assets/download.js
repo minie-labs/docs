@@ -43,10 +43,59 @@ the newest full one, or the newest candidate while there's none yet.
   // the card, made once: a close button, a title, a line, a row of buttons (the likeliest one filled),
   // how to install and a link to everything
   let dialog = null
+  const still = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  let anchor = null // the button the card opens from
+
+  // the card just above the button (below it, when there's no room above), kept inside the window
+  function place () {
+    if (!dialog || !dialog.open || !anchor) return
+    const b = anchor.getBoundingClientRect()
+    const w = dialog.offsetWidth
+    const h = dialog.offsetHeight
+    const gap = 12
+    const left = Math.min(Math.max(16, b.left + b.width / 2 - w / 2), window.innerWidth - w - 16)
+    const above = b.top - gap - h >= 16
+    const top = above ? b.top - gap - h : Math.min(b.bottom + gap, window.innerHeight - h - 16)
+    dialog.style.left = left + 'px'
+    dialog.style.top = Math.max(16, top) + 'px'
+    // it grows out of the button: from the middle of the edge facing it
+    dialog.style.transformOrigin = (b.left + b.width / 2 - left) + 'px ' + (above ? '100%' : '0%')
+  }
+
+  function openCard () {
+    dialog.showModal()
+    place()
+    if (still()) return
+    dialog.animate([{ opacity: 0, transform: 'scale(0.4)' }, { opacity: 1, transform: 'scale(1)' }],
+      { duration: 280, easing: 'cubic-bezier(0.2, 0.9, 0.25, 1.08)' })
+    dialog.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 200, easing: 'ease-out', pseudoElement: '::backdrop' })
+  }
+
+  let closing = false
+  function closeCard () {
+    if (!dialog.open || closing) return
+    if (still()) {
+      dialog.close()
+      return
+    }
+    closing = true
+    dialog.animate([{ opacity: 0 }], { duration: 160, easing: 'ease-in', pseudoElement: '::backdrop', fill: 'forwards' })
+    dialog.animate([{ opacity: 1, transform: 'scale(1)' }, { opacity: 0, transform: 'scale(0.6)' }],
+      { duration: 160, easing: 'cubic-bezier(0.4, 0, 1, 1)', fill: 'forwards' })
+      .finished.then(function () {
+        dialog.close()
+        dialog.getAnimations({ subtree: false }).forEach(a => a.cancel())
+        closing = false
+      })
+  }
+
   function show (title, text, choices, note) {
     if (!dialog) {
       dialog = document.createElement('dialog')
-      dialog.addEventListener('click', e => { if (e.target === dialog) dialog.close() })
+      dialog.addEventListener('click', e => { if (e.target === dialog) closeCard() })
+      // Escape closes it the same way
+      dialog.addEventListener('cancel', e => { e.preventDefault(); closeCard() })
+      window.addEventListener('resize', place)
       document.body.appendChild(dialog)
     }
     dialog.textContent = ''
@@ -56,7 +105,7 @@ the newest full one, or the newest candidate while there's none yet.
     close.type = 'button'
     close.setAttribute('aria-label', 'Close')
     close.innerHTML = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg>'
-    close.addEventListener('click', () => dialog.close())
+    close.addEventListener('click', closeCard)
 
     const h = document.createElement('h3')
     h.textContent = title
@@ -90,7 +139,7 @@ the newest full one, or the newest candidate while there's none yet.
     foot.appendChild(all)
     dialog.appendChild(foot)
 
-    dialog.showModal()
+    openCard()
     close.blur()
   }
 
@@ -99,10 +148,30 @@ the newest full one, or the newest candidate while there's none yet.
     return a ? { label: label, detail: size(a.size), href: a.browser_download_url } : null
   }
 
+  // back up to the top of the page, smoothly, and on once it's there (or straight away, for anyone who
+  // has asked for less motion)
+  function toTop () {
+    if (window.scrollY < 4) return Promise.resolve()
+    const smooth = !window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    return new Promise(function (resolve) {
+      let done = false
+      const finish = () => { if (!done) { done = true; resolve() } }
+      if (smooth && 'onscrollend' in window) window.addEventListener('scrollend', finish, { once: true })
+      window.scrollTo({ top: 0, behavior: smooth ? 'smooth' : 'auto' })
+      setTimeout(finish, smooth ? 1200 : 0)
+    })
+  }
+
   async function download (e) {
     const where = platform()
     if (!where) return // the releases page, as linked
     e.preventDefault()
+    // the button at the foot of the page: up to the top first, and the card opens from the one there
+    anchor = e.currentTarget
+    if (anchor.closest('.closing')) {
+      await toTop()
+      anchor = document.querySelector('.hero a.download') || anchor
+    }
     const release = await newestRelease()
     if (!release) {
       location.href = releasesPage
