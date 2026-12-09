@@ -1,0 +1,358 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Guide · Mini</title>
+  <meta name="description" content="Everything about Mini in one place: installing it, how each part works, every setting and shortcut, and building it from source.">
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#1c1c1c" media="(prefers-color-scheme: dark)">
+  <meta property="og:title" content="The Mini guide">
+  <meta property="og:description" content="Everything about Mini in one place.">
+  <meta property="og:image" content="../assets/window.png">
+  <link rel="icon" href="../assets/favicon.png">
+  <link rel="stylesheet" href="../assets/site.css">
+</head>
+<body class="guide-page">
+  <header class="bar">
+    <div class="wrap">
+      <a class="brand" href="../">
+        <img class="icon-light" src="../assets/icon-light.png" alt="">
+        <img class="icon-dark" src="../assets/icon-dark.png" alt="">
+        Mini
+      </a>
+      <nav>
+        <a href="../releases/">Release notes</a>
+        <a href="./" aria-current="page">Guide</a>
+        <a href="https://github.com/minie-labs/mini">Source</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="guide-head wrap">
+      <h1>The Mini guide</h1>
+      <p class="lede">Everything about Mini in one place: installing it, how each part works, every setting and shortcut, and building it yourself.</p>
+      <nav class="guide-cards" aria-label="Parts of the guide">
+        <a class="guide-card" href="#installing"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5 10 18 20 6"/></svg><strong>Get started</strong><span>Installing Mini, and the three things it's made of.</span></a>
+        <a class="guide-card" href="#tabs"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3 9.5h18M7 7.2h.01"/></svg><strong>Browsing</strong><span>Tabs, splits, tasks, and everything you've kept.</span></a>
+        <a class="guide-card" href="#custom-bangs"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg><strong>Make it yours</strong><span>Commands, extensions, scripts and settings.</span></a>
+        <a class="guide-card" href="#passwords"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5 5 6v5.5c0 4.2 3 7.6 7 9 4-1.4 7-4.8 7-9V6z"/></svg><strong>Privacy and passwords</strong><span>What Mini blocks, keeps, and never sends.</span></a>
+        <a class="guide-card" href="#keyboard-shortcuts"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="2.5"/><path d="M7 10h.01M11 10h.01M15 10h.01M8 14h8"/></svg><strong>Reference</strong><span>Every shortcut, address and option.</span></a>
+        <a class="guide-card" href="#building-from-source"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 8-4 4 4 4M15 8l4 4-4 4"/></svg><strong>For developers</strong><span>Building Mini, and finding your way round it.</span></a>
+      </nav>
+    </section>
+
+    <div class="guide wrap">
+      <aside class="toc" aria-label="Contents">
+        <details class="toc-box" open>
+          <summary>Contents</summary>
+          <label class="toc-find">
+            <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3 3"/></svg>
+            <input type="search" placeholder="Find in the guide" aria-label="Find in the guide" autocomplete="off" spellcheck="false">
+            <kbd>/</kbd>
+          </label>
+          <nav class="toc-list">
+            <div class="toc-group"><p>Get started</p>
+            <a href="#installing">Installing</a>
+            <a href="#the-window">The window</a>
+            <a href="#the-address-field">The address field</a>
+            </div>
+            <div class="toc-group"><p>Browsing</p>
+            <a href="#tabs">Tabs</a>
+            <a href="#split-view">Split View</a>
+            <a href="#tasks">Tasks</a>
+            <a href="#bookmarks">Bookmarks</a>
+            <a href="#history">History</a>
+            <a href="#downloads">Downloads</a>
+            <a href="#reading-and-translating">Reading and translating</a>
+            </div>
+            <div class="toc-group"><p>Make it yours</p>
+            <a href="#custom-bangs">Custom bangs</a>
+            <a href="#extensions">Extensions</a>
+            <a href="#user-scripts">User scripts</a><a class="sub" href="#turning-them-on">Turning them on</a><a class="sub" href="#a-first-script-run-when-you-choose">A first script, run when you choose</a><a class="sub" href="#a-script-that-runs-by-itself">A script that runs by itself</a><a class="sub" href="#the-header">The header</a><a class="sub" href="#without-a-header">Without a header</a><a class="sub" href="#good-to-know">Good to know</a>
+            <a href="#settings">Settings</a>
+            </div>
+            <div class="toc-group"><p>Privacy and passwords</p>
+            <a href="#passwords">Passwords</a>
+            <a href="#privacy-and-blocking">Privacy and blocking</a>
+            <a href="#content-blocking">Content blocking</a><a class="sub" href="#custom-filters">Custom filters</a>
+            </div>
+            <div class="toc-group"><p>Reference</p>
+            <a href="#keyboard-shortcuts">Keyboard shortcuts</a>
+            <a href="#mini-addresses">mini:// addresses</a>
+            <a href="#command-line">Command line</a>
+            <a href="#updates">Updates</a>
+            </div>
+            <div class="toc-group"><p>For developers</p>
+            <a href="#building-from-source">Building from source</a>
+            <a href="#how-the-code-is-laid-out">How the code is laid out</a>
+            </div>
+            <p class="toc-none" hidden>Nothing by that name.</p>
+          </nav>
+        </details>
+      </aside>
+
+      <article class="doc">
+        <div class="part" id="part-start"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5 10 18 20 6"/></svg></span>Get started</div>
+
+        <section id="installing">
+<h2><a class="anchor" href="#installing" aria-label="Link to this section">#</a>Installing</h2>
+<p>Download Mini from the <a href="https://github.com/minie-labs/mini/releases">Releases page</a>. Each release has:</p>
+<div class="table"><table><thead><tr><th>File</th><th>For</th></tr></thead><tbody><tr><td><code>mini-v…-mac-arm64.dmg</code> / <code>.zip</code></td><td>Macs with Apple Silicon (M1 and later)</td></tr><tr><td><code>mini-v…-mac-x86.dmg</code> / <code>.zip</code></td><td>Macs with an Intel processor</td></tr><tr><td><code>mini-installer…</code> (<code>.exe</code>) and a <code>.zip</code></td><td>Windows</td></tr><tr><td><code>mini-…-amd64.deb</code></td><td>Debian and Ubuntu</td></tr><tr><td><code>mini-…-x86_64.rpm</code></td><td>Fedora and Red Hat</td></tr></tbody></table></div>
+<p><strong>On a Mac</strong>, open the disk image and drag Mini onto Applications. Mini isn't notarized by Apple yet, so the first time you open it macOS says it can't check it: right-click Mini in Applications and choose <strong>Open</strong>, then <strong>Open</strong> again. You only do this once. If macOS instead says Mini is damaged, run this in Terminal and open it again:</p>
+<div class="code"><pre data-lang="bash"><code>xattr -dr com.apple.quarantine /Applications/Mini.app</code></pre></div>
+<p>Updates after that install themselves (see <a href="#updates">Updates</a>), and macOS won't ask again.</p>
+<p><strong>Coming from Air</strong>, Mini's earlier name: the first time Mini opens it brings over everything Air had (settings, history, bookmarks, open tabs, extensions and saved passwords), along with the keychain key those are locked with, so you stay signed in to your sites. macOS may ask once to let Mini read that key. Air's own copy is left as it was.</p>
+</section>
+
+        <section id="the-window">
+<h2><a class="anchor" href="#the-window" aria-label="Link to this section">#</a>The window</h2>
+<p>Mini is the page and your tabs, and little else. The tabs sit in one of four places, chosen in <strong>Settings › Appearance › Tabs</strong>:</p>
+<ul><li><strong>Left</strong>: a column down the left side, with back, forward and reload at its top and its buttons (bookmarks, extensions, downloads, settings, your tasks) at its foot.</li><li><strong>Right</strong>: the same column on the right.</li><li><strong>Icons only</strong>: a narrow column of site icons; a tab's title shows when you point at it.</li><li><strong>Top</strong>: a row across the top of the window, with the buttons at its right end.</li></ul>
+<p><strong>Folding the tabs away.</strong> Press <kbd>⌘S</kbd> (or choose <strong>View › Toggle Tabs</strong>) and the tabs fold out of sight: the page takes the whole window. Push the pointer to the edge where they were and they slide back out over the page; move away and they go again. They stay out while you're using them: typing an address, a menu or popover opened from them, renaming a task. <strong>Settings › Appearance › Hide the tabs</strong> keeps them folded from launch.</p>
+<p><strong>The page as a card</strong> (<strong>Settings › Appearance</strong>) leaves a little room around the page and rounds its corners. <strong>Glass tab</strong> puts the tab you're on under a pane of glass that slides to the next one as you switch.</p>
+<p><strong>Hiding buttons.</strong> <strong>Settings › Appearance › Advanced › Buttons in the bar</strong> has a checkbox for each of back, forward, reload, bookmarks, extensions, tasks and settings. A hidden button's shortcut still works, and a popover opened from the keyboard appears where its button would be.</p>
+</section>
+
+        <section id="the-address-field">
+<h2><a class="anchor" href="#the-address-field" aria-label="Link to this section">#</a>The address field</h2>
+<p>Press <kbd>⌘L</kbd> (or <kbd>⌘K</kbd>, or click the tab you're on) and type. The field searches your open tabs, bookmarks and history as you type, and offers search suggestions from your search engine. Return opens the first suggestion, an address, or a search; <kbd>⌘Return</kbd> opens it in a new tab behind the one you're on.</p>
+<ul><li>Type <code>!</code> for commands: <code>!bookmarks</code> and <code>!history</code> search them, <code>!task</code> and <code>!newtask</code> go to or make a task, <code>!settings</code> opens Settings, <code>!screenshot</code> saves the page as an image, <code>!clearhistory</code>, <code>!importbookmarks</code>, <code>!exportbookmarks</code> and more. <code>!run</code> runs one of your <a href="#user-scripts">user scripts</a>. You can add your own, too: see <a href="#custom-bangs">Custom bangs</a>.</li><li><code>mini://settings</code>, <code>mini://bookmarks</code>, <code>mini://history</code>, <code>mini://downloads</code> and <code>mini://whatsnew</code> open Mini's own pages, one tab each. Every <code>mini://</code> address is listed under <a href="#mini-addresses">mini:// addresses</a>.</li><li><kbd>⌘T</kbd> opens the field for a new tab; the tab is made only once you choose somewhere to go, at the end of your tabs.</li></ul>
+</section>
+
+        <div class="part" id="part-browse"><span><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3 9.5h18M7 7.2h.01"/></svg></span>Browsing</div>
+
+        <section id="tabs">
+<h2><a class="anchor" href="#tabs" aria-label="Link to this section">#</a>Tabs</h2>
+<ul><li><strong>New tab:</strong> <kbd>⌘T</kbd>, or the + (across the top it appears when the pointer is on the bar). <strong>Private tab:</strong> <kbd>⇧⌘P</kbd>.</li><li><strong>Close:</strong> <kbd>⌘W</kbd>; <strong>reopen the last closed:</strong> <kbd>⇧⌘T</kbd>. <strong>Duplicate:</strong> <kbd>⇧⌘D</kbd>.</li><li><strong>Switch:</strong> <kbd>⌥⌘←</kbd> and <kbd>⌥⌘→</kbd> (or <kbd>⌃Tab</kbd>), <kbd>⌘1</kbd> to <kbd>⌘8</kbd> for the first eight, <kbd>⌘9</kbd> for the last.</li><li><strong>Move:</strong> drag a tab, or <kbd>⌥⇧⌘←</kbd> and <kbd>⌥⇧⌘→</kbd>.</li><li><strong>Pick several:</strong> ⌘-click or ⇧-click tabs, then right-click: everything in the menu applies to all of them (close, move, mute, open in Split View).</li><li><strong>Sound:</strong> a speaker shows on a tab that's playing; click it (or <kbd>⇧⌘M</kbd>) to mute.</li><li><strong>Right-click a tab</strong> for its menu: reload, duplicate, mute, copy its address, move it to another task or window, close others.</li></ul>
+<p><strong>Across the top</strong>, tabs either scroll sideways when there are too many, or (with <strong>Settings › Appearance › Advanced › Scroll the tabs across the top</strong> off) narrow to fit: one too narrow for its title shows its icon alone. <strong>Tab backgrounds</strong> gives each tab a faint tile and the one you're on a thin edge.</p>
+<p><strong>Tabs that aren't loaded</strong> (not opened since Mini started, or put to sleep) show their icon faded; it comes back to colour when you go to the tab. <strong>Settings › Tabs › Advanced › Dim tabs that aren't loaded</strong> turns this off.</p>
+</section>
+
+        <section id="split-view">
+<h2><a class="anchor" href="#split-view" aria-label="Link to this section">#</a>Split View</h2>
+<p>Two to four pages side by side in one window.</p>
+<ul><li><kbd>⌥⌘N</kbd> splits the current tab with a new one; <strong>⌥-click</strong> a tab to put it beside the one you're on; or drag a tab onto the edge of the page.</li><li>Drag the line between pages to resize them; double-click it to make them even.</li><li><kbd>⌃⌘←</kbd> and <kbd>⌃⌘→</kbd> move the keyboard between the pages.</li><li>Each page has small controls over it (close, swap, take it out of the split); <strong>Settings › Tabs › Controls over a page in Split View</strong> hides them.</li><li>The tabs of a split show as one group in the tab list.</li></ul>
+</section>
+
+        <section id="tasks">
+<h2><a class="anchor" href="#tasks" aria-label="Link to this section">#</a>Tasks</h2>
+<p>A task is a set of tabs of its own, for a project or a part of your day, like a separate window inside Mini.</p>
+<ul><li><kbd>⌘N</kbd> makes a new task (you name it in place); <kbd>⌘]</kbd> and <kbd>⌘[</kbd> switch between them; <kbd>⇧⌘E</kbd> opens the task menu.</li><li>The task menu lists every task with its icon; it also renames the current one, changes its icon, and closes tasks.</li><li><strong>Settings › Tabs › In new windows</strong> chooses whether a new window starts a new task or asks which one to show.</li></ul>
+</section>
+
+        <section id="bookmarks">
+<h2><a class="anchor" href="#bookmarks" aria-label="Link to this section">#</a>Bookmarks</h2>
+<ul><li><kbd>⌘D</kbd> bookmarks the page (or removes it); the star in the address field shows whether it is.</li><li><strong>The bookmarks button</strong> (<kbd>⌥⌘B</kbd>) opens a popover of every bookmark, with folders that open in place, <strong>Add This Page</strong>, and <strong>Manage Bookmarks…</strong>.</li><li><strong>The Bookmarks page</strong> (<kbd>⇧⌘B</kbd>, or <code>mini://bookmarks</code>) lists them all with a search field; drag bookmarks onto folders, right-click for Open in New Tab, New Window, Split View or Private Tab, Rename, Edit Address, Copy Link, Move To and Remove. At its foot, <strong>Bring in</strong> imports from Chrome, Brave, Edge, Vivaldi, Arc, Opera, Safari or Search on this Mac, or from a bookmarks file.</li></ul>
+</section>
+
+        <section id="history">
+<h2><a class="anchor" href="#history" aria-label="Link to this section">#</a>History</h2>
+<p><strong>The History page</strong> (<kbd>⇧⌘H</kbd>, the View menu, or <code>mini://history</code>) lists every page you've visited, newest first, under <strong>Today</strong>, <strong>Yesterday</strong> and then the date, with each site and the time.</p>
+<ul><li>Type in its field to find a page by title or address.</li><li>Click to open a page in that tab; ⌘-click (or the middle button) to open it in a new tab behind.</li><li>Right-click for <strong>Open in New Tab</strong>, <strong>Copy Link</strong> and <strong>Remove From History</strong>.</li><li><strong>Clear History…</strong> at the foot removes everything, after asking. Bookmarks stay.</li></ul>
+</section>
+
+        <section id="downloads">
+<h2><a class="anchor" href="#downloads" aria-label="Link to this section">#</a>Downloads</h2>
+<p><strong>The downloads button</strong> appears in the bar beside bookmarks when something downloads. Its circle fills in blue as the files come in (a spinning arc while a file's size isn't known), and the arrow gives a small bounce when one finishes.</p>
+<p><strong>The downloads popover</strong> (click the button, or <kbd>⌥⌘L</kbd>) lists this session's downloads, newest first:</p>
+<ul><li>Each shows its file's icon, its name, and how much has come and about how long is left, with a stop button in its own ring.</li><li>Once done: its size and a magnifier that shows it in Finder. Click to open the file, or drag it out to another app.</li><li>Right-click for <strong>Open</strong>, <strong>Show in Finder</strong>, <strong>Copy Address</strong> and <strong>Remove From List</strong>.</li><li><strong>Clear</strong> takes away the finished ones. <strong>Show All Downloads</strong> opens the Downloads page.</li></ul>
+<p><strong>The Downloads page</strong> (<kbd>⇧⌘J</kbd>, or <code>mini://downloads</code>) keeps every download across launches until you clear it, in two lists:</p>
+<ul><li><strong>Current downloads</strong>: each with its progress ("Downloading · 76.2 MB of 276.6 MB"), <strong>Pause</strong> (then <strong>Resume</strong>) and <strong>Cancel</strong>.</li><li><strong>Completed</strong>: each with the site it came from and how long ago. Click to open the file, drag it out, or use the magnifier at its end to show it in Finder; right-click for Open, Show in Finder, Copy Address and Remove From List. A file that's since been moved or deleted is faded.</li></ul>
+<p><strong>Clear list</strong>, at the foot, empties the list (except downloads still in progress) and leaves the files where they are.</p>
+</section>
+
+        <section id="reading-and-translating">
+<h2><a class="anchor" href="#reading-and-translating" aria-label="Link to this section">#</a>Reading and translating</h2>
+<ul><li><strong>Reading mode</strong> (<kbd>⇧⌘R</kbd>) shows an article's text alone, in a clean layout that follows light and dark.</li><li><strong>Translate</strong> a page from its right-click menu (<strong>Translate to…</strong>, then the language). Translation happens on your Mac: the page isn't sent anywhere to be translated.</li></ul>
+</section>
+
+        <div class="part" id="part-yours"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg></span>Make it yours</div>
+
+        <section id="custom-bangs">
+<h2><a class="anchor" href="#custom-bangs" aria-label="Link to this section">#</a>Custom bangs</h2>
+<p>A custom bang is your own <code>!</code> command: a short phrase that opens an address, with the words you type after it filled in. Make one in <strong>Settings › Browsing › Custom bangs › Add custom bang</strong>:</p>
+<ul><li><strong>Phrase</strong>: what you type, such as <code>!wiki</code>. The <code>!</code> is added if you leave it out; it's one word, in lower case.</li><li><strong>Description</strong> (optional): shown beside the phrase in the address field's suggestions, to remind you what it does.</li><li><strong>Redirect URL</strong>: the address it opens. Put <code>%s</code> where the words you type after the phrase should go.</li></ul>
+<p>With the Redirect URL <code>https://en.wikipedia.org/w/index.php?search=%s</code>, typing <code>!wiki moon landing</code> opens Wikipedia's search for "moon landing" (the words are encoded for the address). A bang whose address has no <code>%s</code> opens it as soon as you choose it.</p>
+<p>Bangs work whichever search engine you use. Like Mini's own commands, a bang opens in a new tab unless the tab you're on is empty. <strong>Edit</strong> and <strong>Remove</strong> beside each one change or delete it. A phrase that one of Mini's own commands already uses (<code>!settings</code>, <code>!history</code> and so on) stays Mini's.</p>
+</section>
+
+        <section id="extensions">
+<h2><a class="anchor" href="#extensions" aria-label="Link to this section">#</a>Extensions</h2>
+<p>Mini runs Chrome extensions.</p>
+<ul><li><strong>Install</strong> from the Chrome Web Store: open an extension's page there and choose Add, or paste its address into <strong>Settings › Extensions</strong>.</li><li><strong>The extensions button</strong> (<kbd>⌥⌘X</kbd>) opens a popover of your extensions; click one to use it, and pin the ones you use often next to the button.</li><li><strong>Settings › Extensions</strong> lists them all: turn each on or off, allow it in private tabs, reload or remove it, bring over extensions from Chrome and other browsers on this Mac, load one unpacked from a folder, or use extensions that came inside Safari apps.</li></ul>
+</section>
+
+        <section id="user-scripts">
+<h2><a class="anchor" href="#user-scripts" aria-label="Link to this section">#</a>User scripts</h2>
+<p>User scripts are small JavaScript files of your own that Mini runs inside web pages, to change a site the way you want it: hide a banner, widen a layout, fill in a field, or add a tool you run when you need it. They're for people who write a little JavaScript; for everything else there are <a href="#extensions">extensions</a>.</p>
+<h3 id="turning-them-on">Turning them on</h3>
+<ol><li>Open <strong>Settings › Browsing</strong>, then <strong>Advanced</strong>, and turn on <strong>User scripts</strong>.</li><li>Click <strong>Show script directory</strong>. The folder opens; it's in Mini's profile:<ul><li>Mac: <code>~/Library/Application Support/Mini/userscripts</code></li><li>Windows: <code>%APPDATA%\Mini\userscripts</code></li><li>Linux: <code>~/.config/Mini/userscripts</code></li></ul></li></ol>
+<p>Every <code>.js</code> (must be saved as <code>.js</code>) file in that folder is a script. Mini watches the folder, so a script you add, change or delete takes effect without restarting (reload the page for one that runs by itself).</p>
+<h3 id="a-first-script-run-when-you-choose">A first script, run when you choose</h3>
+<p>Save this in the folder as <code>hello.js</code>:</p>
+<div class="code"><pre data-lang="js"><code>// ==UserScript==
+// @name      Hello
+// @run-at    context-menu
+// ==/UserScript==
+alert(&#x27;Hello from &#x27; + location.hostname)</code></pre></div>
+<p>Open any website, press <kbd>⌘L</kbd> and type <code>!run</code>. <strong>Hello</strong> is in the list; choose it (or type more of its name and press Return), and the page says hello. Because of <code>@run-at context-menu</code>, it only runs when you ask: from <code>!run</code>, or from <strong>Run userscript</strong> in the page's right-click menu.</p>
+<p>With nothing to run, <code>!run</code> says why: <strong>User scripts are off</strong> (Return opens Settings where the switch is) or <strong>No user scripts yet</strong> (Return opens the folder).</p>
+<h3 id="a-script-that-runs-by-itself">A script that runs by itself</h3>
+<p>Leave out <code>@run-at</code> and give it <code>@match</code>, and it runs each time a matching page loads. Save this as <code>example-banner.js</code>, then open <code>example.com</code>:</p>
+<div class="code"><pre data-lang="js"><code>// ==UserScript==
+// @name      Example banner
+// @match     *://example.com/*
+// @match     *://www.example.com/*
+// ==/UserScript==
+
+const banner = document.createElement(&#x27;div&#x27;)
+banner.textContent = &#x27;Hello from a user script, running on &#x27; + location.hostname
+banner.style.cssText = &#x27;position:fixed;top:0;left:0;right:0;padding:8px;background:#2563eb;color:white;font:13px system-ui;text-align:center;z-index:99999&#x27;
+document.body.appendChild(banner)
+
+const heading = document.querySelector(&#x27;h1&#x27;)
+if (heading) heading.style.color = &#x27;#2563eb&#x27;</code></pre></div>
+<p>A blue bar appears at the top and the heading turns blue. It runs once the page's content is there, so <code>document.body</code> and the page's elements are ready to use.</p>
+<h3 id="the-header">The header</h3>
+<p>The lines between <code>// ==UserScript==</code> and <code>// ==/UserScript==</code> say what the script is and where it runs. Mini reads these:</p>
+<div class="table"><table><thead><tr><th>Line</th><th>What it does</th></tr></thead><tbody><tr><td><code>@name Dark mode</code></td><td>The name <code>!run</code> and the right-click menu show. <code>@name:fr Mode sombre</code> gives it a name in another language, used when Mini is in that language. Without a name, the file's name is shown.</td></tr><tr><td><code>@match *://example.com/*</code></td><td>A page it runs on by itself. Repeat the line for more.</td></tr><tr><td><code>@include …</code></td><td>The same as <code>@match</code>.</td></tr><tr><td><code>@exclude *://example.com/admin*</code></td><td>A page it never runs on by itself, even if it matches.</td></tr><tr><td><code>@run-at context-menu</code></td><td>Only when you choose it, never by itself. Any other <code>@run-at</code> (<code>document-start</code>, <code>document-end</code>, <code>document-idle</code>) runs it as the page loads, at the same moment.</td></tr></tbody></table></div>
+<p>In a pattern, <code>*</code> stands for any text, anywhere in the address: <code>*://*.wikipedia.org/*</code> is every Wikipedia page, and <code>*</code> alone is every page. A script with no <code>@match</code> or <code>@include</code> runs on every page.</p>
+<h3 id="without-a-header">Without a header</h3>
+<p>A file with no header is named for where it runs: <code>example.com.js</code> runs on pages at <code>example.com</code> (not <code>www.example.com</code>; give it a header with a <code>@match</code> for each to cover both), and <code>global.js</code> runs on every page. <code>!run</code> lists it by its file name.</p>
+<h3 id="good-to-know">Good to know</h3>
+<ul><li><code>!run</code> lists every script, whatever its <code>@match</code>, so any of them can be run on the page you're on.</li><li>Scripts run in the page itself, as if typed into its console: they can read and change the page, and use what the page has. They don't run on Mini's own pages (Settings, History, <code>mini://…</code>).</li><li>Tampermonkey's special functions (<code>GM_getValue</code>, <code>GM_xmlhttpRequest</code> and the rest) aren't there; a script that needs them stops with an error. <code>@require</code>, <code>@resource</code> and <code>@grant</code> are ignored.</li><li>Mini only ever runs files you put in the folder yourself. Read a script before you add one someone else wrote: it can do anything the page can, on every site it matches.</li><li><code>bun run start</code> (development mode) uses its own profile, so its scripts are in <code>Mini-development/userscripts</code> instead.</li></ul>
+<p>See Min's wiki <a href="https://github.com/minbrowser/min/wiki/userscripts">page</a> for more on <code>userscripts</code> and various other community <a href="https://github.com/minbrowser/min/wiki/userscripts#examples">scripts</a> you might find useful.</p>
+</section>
+
+        <section id="settings">
+<h2><a class="anchor" href="#settings" aria-label="Link to this section">#</a>Settings</h2>
+<p>Open Settings with <kbd>⌘,</kbd> or the settings button. Sections run down the left; the field at the top (<kbd>⌘F</kbd>) finds any setting by name. Rarely needed options wait under <strong>Advanced</strong> at the foot of a section.</p>
+<div class="table"><table><thead><tr><th>Section</th><th>What's there</th></tr></thead><tbody><tr><td><strong>General</strong></td><td>Language; check for updates; what happens to your tabs when Mini starts; reset all settings (bookmarks, history, passwords, extensions and site permissions stay)</td></tr><tr><td><strong>Appearance</strong></td><td>Theme (light, dark, at night, or like the system); where the tabs go (left, right, icons only, top); hide the tabs; the page as a card; glass tab; always show the address bar; dark app icon. <em>Advanced:</em> separate title bar; scroll the tabs across the top; tab backgrounds; buttons in the bar</td></tr><tr><td><strong>Tabs</strong></td><td>Search field on an empty tab; Split View and its controls; open new tabs in front; ask before closing a window; what a tab shows beside its title (icon, letter, or nothing); tasks in new windows. <em>Advanced:</em> dim tabs that aren't loaded</td></tr><tr><td><strong>Browsing</strong></td><td>Search engine; suggestions when the field opens and while typing; <a href="#custom-bangs">custom bangs</a>; autoplay. <em>Advanced:</em> custom user agent; user scripts</td></tr><tr><td><strong>Passwords</strong></td><td>Password manager; saved passwords</td></tr><tr><td><strong>Privacy</strong></td><td>Ads and trackers; allowed sites; proxy. <em>Advanced:</em> blocking scripts or images</td></tr><tr><td><strong>Extensions</strong></td><td>Install, manage and bring over extensions</td></tr><tr><td><strong>Keyboard &amp; Mouse</strong></td><td>Every shortcut, each one changeable</td></tr><tr><td><strong>About</strong></td><td>Version and build number; updates; feedback; what's new</td></tr></tbody></table></div>
+</section>
+
+        <div class="part" id="part-private"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5 5 6v5.5c0 4.2 3 7.6 7 9 4-1.4 7-4.8 7-9V6z"/></svg></span>Privacy and passwords</div>
+
+        <section id="passwords">
+<h2><a class="anchor" href="#passwords" aria-label="Link to this section">#</a>Passwords</h2>
+<p><strong>Settings › Passwords › Password manager</strong> chooses where Mini fills sign-ins from:</p>
+<ul><li><strong>Mini's own</strong>, kept in your Mac's keychain. Mini offers to save a sign-in when you use one, and fills it next time. <strong>Saved passwords</strong> lists them, to view, delete, or export.</li><li><strong>Bitwarden</strong> or <strong>1Password</strong>, through their command-line tools; Mini walks you through connecting them.</li></ul>
+<p><kbd>⌘\</kbd> fills the sign-in for the page you're on.</p>
+<p><strong>When Mini asks for your password or Touch ID.</strong> Mini's own passwords are encrypted with a key kept in your Mac's keychain, and Mini reads that key only when a password is actually needed:</p>
+<ul><li>you choose a saved sign-in in the list under a login field, press the key in the field, or press <kbd>⌘\</kbd>;</li><li>you show a password in <strong>Saved passwords</strong>, or export them;</li><li>you save, delete or import one.</li></ul>
+<p>A page with a login form only learns which accounts you have for it (the list under the field), never a password, and reading that list needs nothing from the keychain. Showing a password or exporting them asks for <strong>Touch ID</strong> first, where the Mac has it. <strong>Ask for Touch ID before filling</strong> (off unless you turn it on) does the same before a password goes into a page: one yes lasts a minute for that site, and ends when the Mac sleeps or locks.</p>
+<p>macOS itself may also ask for your login password to let Mini use its keychain key, once for each copy of Mini it hasn't seen. Choose <strong>Always Allow</strong> and it won't ask again for that copy. A copy you build yourself is a new one each time you build it, so expect the question after each build.</p>
+</section>
+
+        <section id="privacy-and-blocking">
+<h2><a class="anchor" href="#privacy-and-blocking" aria-label="Link to this section">#</a>Privacy and blocking</h2>
+<ul><li><strong>Ads and trackers</strong> are blocked before pages load (<strong>Settings › Privacy › Content blocking</strong>), with a level to choose and a list of <strong>Allowed sites</strong> where nothing is blocked. The shield in the address field turns blocking off for the site you're on. See <a href="#content-blocking">Content blocking</a> for the details and your own filters.</li><li><strong>Private tabs</strong> (<kbd>⇧⌘P</kbd>) keep nothing after they close: no history, cookies or cache.</li><li><strong>Nothing is sent about you.</strong> Mini has no account, no analytics and no telemetry. The only things it asks the network for itself are search suggestions (from your search engine), site icons, filter list updates, extension updates and its own updates (from GitHub).</li><li><strong>Proxy</strong>: <strong>Settings › Privacy › Proxy</strong> sends Mini's traffic through a proxy, by manual rules or a configuration (PAC) address.</li><li><strong>Site permissions</strong> (camera, microphone, location, notifications) are asked for in a small card, and remembered per site.</li></ul>
+</section>
+
+        <section id="content-blocking">
+<h2><a class="anchor" href="#content-blocking" aria-label="Link to this section">#</a>Content blocking</h2>
+<p><strong>Settings › Privacy › Content blocking</strong> decides what Mini blocks:</p>
+<ul><li><strong>Ads and trackers</strong>: <strong>Off</strong>, <strong>Third-party</strong> (the default: only what a page loads from other sites, even if a filter matches the site's own requests) or <strong>All</strong>.</li><li><strong>Allowed sites</strong>: sites where nothing is blocked, separated by commas. The shield in the address field adds or removes the site you're on.</li><li><strong>Custom filters</strong>: your own filters (below).</li><li><em>Advanced:</em> block every script, or every image, on all sites.</li></ul>
+<p>Mini blocks with <a href="https://easylist.to/">EasyList and EasyPrivacy</a>, bundled and kept up to date, plus a short list of its own. It also hides the empty boxes ads leave behind (EasyList's hiding rules), takes ad breaks out of YouTube, and strips tracking parameters (<code>gclid</code>, <code>fbclid</code> and others) from addresses. The count under <strong>Ads and trackers</strong> is how many requests it has blocked.</p>
+<h3 id="custom-filters">Custom filters</h3>
+<p>Your own filters live in <code>customFilters.txt</code>, in Mini's data folder:</p>
+<div class="table"><table><tbody><tr><td>Mac</td><td><code>~/Library/Application Support/Mini/customFilters.txt</code></td></tr><tr><td>Windows</td><td><code>%APPDATA%\Mini\customFilters.txt</code></td></tr><tr><td>Linux</td><td><code>~/.config/Mini/customFilters.txt</code></td></tr></tbody></table></div>
+<p>(A Mini started with <code>--development-mode</code> uses <code>Mini-development</code> instead.) You don't need to find it yourself: <strong>Custom filters › Create…</strong> makes the file, with a few examples as notes, and opens it in your text editor; afterwards the buttons are <strong>Edit…</strong> and <strong>Show in Finder</strong>. The row says how many filters the file has.</p>
+<p>Write one filter a line, in <a href="https://adblockplus.org/filter-cheatsheet">Adblock Plus syntax</a>. Lines starting with <code>!</code> are notes.</p>
+<div class="code"><pre><code>||ads.example.com^              block everything from ads.example.com
+||example.com/banners/*         block addresses that start like this
+@@||cdn.example.com^            never block cdn.example.com
+example.com##.sticky-banner     hide .sticky-banner on example.com
+##.cookie-wall                  hide .cookie-wall on every site</code></pre></div>
+<ul><li><strong>Saved changes apply at once</strong>: no restart. Pages you open (or reload) afterwards use them.</li><li><strong>Blocking filters</strong> follow the level: with <strong>Third-party</strong>, a filter matching a site's own requests doesn't block them; choose <strong>All</strong> for that.</li><li><strong>Hiding rules</strong> (<code>##</code>, and <code>#@#</code> to undo one of EasyList's) hide parts of pages, as EasyList's own do.</li><li><strong>Not supported</strong>: regular expressions (<code>/…/</code>), a <code>*</code> together with <code>|</code> or <code>||</code>, and the extended rules that need a script in the page (<code>#?#</code>, <code>:has-text()</code> and the like).</li><li>Custom filters, like the rest, do nothing on <strong>Allowed sites</strong> or while blocking is <strong>Off</strong>.</li></ul>
+</section>
+
+        <div class="part" id="part-reference"><span><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="2.5"/><path d="M7 10h.01M11 10h.01M15 10h.01M8 14h8"/></svg></span>Reference</div>
+
+        <section id="keyboard-shortcuts">
+<h2><a class="anchor" href="#keyboard-shortcuts" aria-label="Link to this section">#</a>Keyboard shortcuts</h2>
+<p>Every shortcut below can be changed in <strong>Settings › Keyboard &amp; Mouse</strong>.</p>
+<div class="table"><table><thead><tr><th>Shortcut</th><th>Does</th></tr></thead><tbody><tr><td><kbd>⌘L</kbd> or <kbd>⌘K</kbd></td><td>Address field</td></tr><tr><td><kbd>⌘T</kbd></td><td>New tab</td></tr><tr><td><kbd>⇧⌘P</kbd></td><td>New private tab</td></tr><tr><td><kbd>⇧⌘D</kbd></td><td>Duplicate tab</td></tr><tr><td><kbd>⌘W</kbd></td><td>Close tab</td></tr><tr><td><kbd>⇧⌘T</kbd></td><td>Reopen closed tab</td></tr><tr><td><kbd>⌥⌘←</kbd> / <kbd>⌥⌘→</kbd> (or <kbd>⌃Tab</kbd>, <kbd>⇧⌃Tab</kbd>)</td><td>Previous / next tab</td></tr><tr><td><kbd>⌘1</kbd> … <kbd>⌘8</kbd>, <kbd>⌘9</kbd></td><td>A tab by place; the last tab</td></tr><tr><td><kbd>⌥⇧⌘←</kbd> / <kbd>⌥⇧⌘→</kbd></td><td>Move tab left / right</td></tr><tr><td><kbd>⇧⌘M</kbd></td><td>Mute tab</td></tr><tr><td><kbd>⌥⌘N</kbd></td><td>Split View</td></tr><tr><td><kbd>⌃⌘←</kbd> / <kbd>⌃⌘→</kbd></td><td>Keyboard to the left / right page</td></tr><tr><td><kbd>⌘S</kbd></td><td>Fold or bring back the tabs</td></tr><tr><td><kbd>⌘N</kbd></td><td>New task</td></tr><tr><td><kbd>⌘[</kbd> / <kbd>⌘]</kbd></td><td>Previous / next task</td></tr><tr><td><kbd>⇧⌘E</kbd></td><td>Task menu</td></tr><tr><td><kbd>⇧⌘N</kbd></td><td>New window</td></tr><tr><td><kbd>⇧⌘W</kbd></td><td>Close window</td></tr><tr><td><kbd>⌥⇧⌘N</kbd></td><td>Close all tabs</td></tr><tr><td><kbd>⌘←</kbd> / <kbd>⌘→</kbd></td><td>Back / forward</td></tr><tr><td><kbd>⌘R</kbd> (or F5)</td><td>Reload</td></tr><tr><td><kbd>⌘F5</kbd></td><td>Reload, ignoring the cache</td></tr><tr><td><kbd>⇧⌘R</kbd></td><td>Reading mode</td></tr><tr><td><kbd>⇧⌘C</kbd></td><td>Copy the page's address</td></tr><tr><td><kbd>⌘D</kbd></td><td>Bookmark the page</td></tr><tr><td><kbd>⌥⌘B</kbd></td><td>Bookmarks popover</td></tr><tr><td><kbd>⇧⌘B</kbd></td><td>Bookmarks page</td></tr><tr><td><kbd>⇧⌘H</kbd></td><td>History page</td></tr><tr><td><kbd>⌥⌘L</kbd></td><td>Downloads popover</td></tr><tr><td><kbd>⇧⌘J</kbd></td><td>Downloads page</td></tr><tr><td><kbd>⌥⌘X</kbd></td><td>Extensions popover</td></tr><tr><td><kbd>⌘\</kbd></td><td>Fill password</td></tr><tr><td><kbd>⌘E</kbd></td><td>Run a command (<code>!</code>)</td></tr><tr><td><kbd>⌘Return</kbd></td><td>Open in a new tab (in the field)</td></tr><tr><td><kbd>⌘,</kbd></td><td>Settings</td></tr><tr><td><kbd>⌘Q</kbd></td><td>Quit</td></tr></tbody></table></div>
+</section>
+
+        <section id="mini-addresses">
+<h2><a class="anchor" href="#mini-addresses" aria-label="Link to this section">#</a>mini:// addresses</h2>
+<p>Mini's own pages have <code>mini://</code> addresses. Type the short form, <code>mini://name</code>, and Mini opens <code>mini://app/pages/name/index.html</code>, keeping anything after <code>?</code> or <code>#</code>. Old <code>min://</code> addresses still work and become <code>mini://</code>.</p>
+<p><strong>Pages to open yourself.</strong> Each is kept to one tab: asking for it again, however you ask (its address, its shortcut, a link, reopening a closed tab), goes to the open tab. Duplicate Tab is greyed out on them.</p>
+<div class="table"><table><thead><tr><th>Address</th><th>Opens</th></tr></thead><tbody><tr><td><code>mini://settings</code></td><td>Settings, at the section you last had open</td></tr><tr><td><code>mini://settings#section</code></td><td>Settings at that section: <code>general</code>, <code>appearance</code>, <code>tabs</code>, <code>browsing</code>, <code>passwords</code>, <code>privacy</code>, <code>extensions</code>, <code>keyboard</code> (Keyboard &amp; Mouse) or <code>about</code>. With Settings already open, its tab goes to the section.</td></tr><tr><td><code>mini://bookmarks</code></td><td>The <a href="#bookmarks">Bookmarks</a> page (<kbd>⇧⌘B</kbd>)</td></tr><tr><td><code>mini://history</code></td><td>The <a href="#history">History</a> page (<kbd>⇧⌘H</kbd>)</td></tr><tr><td><code>mini://downloads</code></td><td>The <a href="#downloads">Downloads</a> page (<kbd>⇧⌘J</kbd>)</td></tr><tr><td><code>mini://whatsnew</code></td><td>What's New: the changelog for this version</td></tr></tbody></table></div>
+<p><strong>Pages Mini opens itself.</strong> You'll see these in the address field. They also work typed, given what they need after <code>?</code> (URL-encoded):</p>
+<div class="table"><table><thead><tr><th>Address</th><th>What it is</th></tr></thead><tbody><tr><td><code>mini://error?ec=code&amp;url=address</code></td><td>The page shown when a site can't be loaded. <code>ec</code> is Chromium's network error code (<code>-105</code> is "Server not found"), <code>url</code> the address that failed, which <strong>Try again</strong> reloads.</td></tr><tr><td><code>mini://pdfViewer?url=address</code></td><td>The PDF viewer, showing the PDF at <code>url</code>. The capital V matters.</td></tr><tr><td><code>mini://app/reader/index.html?url=address</code></td><td><a href="#reading-and-translating">Reader View</a> of the article at <code>url</code>. It has no short form.</td></tr><tr><td><code>mini://sessionRestoreError?backupLoc=path</code></td><td>Shown when your saved tabs couldn't be restored. <code>backupLoc</code> is where a copy of them was kept.</td></tr><tr><td><code>mini://newtab</code></td><td>An empty new tab: a blank page, behind the new tab page and address field</td></tr></tbody></table></div>
+<p><strong>Parts of Mini's window.</strong> These are drawn as pages but aren't meant to be opened in a tab, where they show nothing useful: <code>mini://dialog</code> (Mini's dialogs), <code>mini://tooltip</code> (its tooltips), <code>mini://permissionToast</code> (a site asking for the camera, microphone, location or notifications), <code>mini://paneControls</code> and <code>mini://paneLabel</code> (a split's controls and label), <code>mini://paneQuestion</code> (a page's <code>alert()</code>, <code>confirm()</code> and <code>prompt()</code>), <code>mini://swipe</code> (the back and forward swipe) and <code>mini://translateService</code> (page translation, run out of sight).</p>
+<p>Only <code>mini://app/…</code> is served. Any other host is refused, and so is any path that leads outside Mini's own files.</p>
+</section>
+
+        <section id="command-line">
+<h2><a class="anchor" href="#command-line" aria-label="Link to this section">#</a>Command line</h2>
+<p>Mini can be started from a terminal with something to open:</p>
+<div class="table"><table><thead><tr><th>Argument</th><th>What it does</th></tr></thead><tbody><tr><td><code>Mini &lt;url&gt;</code></td><td>Opens the address in a new tab: <code>https://</code>, <code>file://</code>, <code>mini://</code> or any other.</td></tr><tr><td><code>Mini &lt;file&gt;</code></td><td>Opens a local <code>.html</code>, <code>.htm</code>, <code>.mht</code>, <code>.mhtml</code> or <code>.pdf</code> file. A relative path is taken from the folder you ran the command in.</td></tr><tr><td><code>Mini -s &lt;words&gt;</code></td><td>Searches the words with your search engine. Quote several words: <code>-s &quot;moon landing&quot;</code>.</td></tr><tr><td><code>Mini -v</code>, <code>--version</code></td><td>Prints Mini's and Chromium's versions, then quits.</td></tr><tr><td><code>Mini --development-mode</code></td><td>Starts a development Mini: the developer menu is on, and its data is kept apart, in a <code>Mini-development</code> folder beside Mini's own.</td></tr></tbody></table></div>
+<p>On a Mac the program is inside the app: <code>/Applications/Mini.app/Contents/MacOS/Mini -s &quot;moon landing&quot;</code>. (<code>open -a Mini https://example.com</code> also works for addresses.) The command returns at once, leaving Mini running on its own. With a window open, each thing opens in a new tab of the window in front (or in the tab you're on, if it's empty). With no window open, Mini opens one in the task you were last in; a new task is made only if there are none yet.</p>
+</section>
+
+        <section id="updates">
+<h2><a class="anchor" href="#updates" aria-label="Link to this section">#</a>Updates</h2>
+<p>On a Mac, Mini looks for a new version at every launch and then every hour, from this repository's <a href="https://github.com/minie-labs/mini/releases">releases</a>. (On Windows and Linux, download each new version from the Releases page for now.)</p>
+<ul><li>With <strong>Install updates on its own</strong> (<strong>Settings › About</strong>, on unless you turn it off), Mini downloads and checks the new version quietly. <strong>Update ready</strong> then appears: a card at the foot of the tab column, or a pill at the end of the tabs across the top. Click <strong>Restart</strong>, and Mini quits, puts the new version in place and opens again with your tabs as they were. Quitting also installs it, for next time.</li><li>With it off, Mini says <strong>Update available</strong>, and downloads it only when you click <strong>Install</strong>.</li><li><strong>Mini › Check for Updates…</strong> in the menu bar does the same and follows along: Install Update, Downloading Update…, Restart to Update.</li><li>The card's <strong>×</strong> (or right-click › Hide) hides it until the next version; <strong>Show when an update is ready</strong> hides it altogether.</li><li>An update is installed only if it matches the checksum GitHub publishes for it, is the version it says, and its code signature is intact.</li><li><strong>Release candidates:</strong> a Mini on a release candidate (<code>0.1.0-rc.3</code>) updates to the next candidate; a Mini on a general release (<code>0.1.0</code>) takes only general releases.</li></ul>
+<p><strong>Version and build number.</strong> Settings › About and Mini's About window show the version and build number, for example <code>0.1.0-rc.0 (3453)</code>. The build number is the count of commits the build was made from, so it only goes up.</p>
+</section>
+
+        <div class="part" id="part-code"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 8-4 4 4 4M15 8l4 4-4 4"/></svg></span>For developers</div>
+
+        <section id="building-from-source">
+<h2><a class="anchor" href="#building-from-source" aria-label="Link to this section">#</a>Building from source</h2>
+<p>You need <a href="https://bun.sh">Bun</a> 1.4 or later, which installs the packages and runs the scripts, and <a href="https://nodejs.org">Node.js</a> 22 (22.12 or later; <code>nvm use</code> picks it up from <code>.nvmrc</code>), which the build scripts run on. For the Mac app you also need Xcode's command-line tools.</p>
+<div class="code"><pre data-lang="bash"><code>git clone https://github.com/minie-labs/mini.git
+cd mini
+bun install
+bun run start</code></pre></div>
+<p><code>bun run start</code> builds Mini and opens it in development mode (its own profile, separate from an installed Mini), rebuilding as you change files; reload the window (<kbd>⌥⌘R</kbd>) to see the changes. ^C stops it.</p>
+<p>To build the packages:</p>
+<div class="code"><pre data-lang="bash"><code>bun run buildMacArm        # Mac, Apple Silicon (zip)
+bun run buildMacArmDmg     # Mac, Apple Silicon (disk image)
+bun run buildMacIntel      # Mac, Intel (zip)
+bun run buildMacIntelDmg   # Mac, Intel (disk image)
+bun run buildMacArmSigned  # Mac, Apple Silicon, signed with your certificate (zip)
+bun run buildMacIntelSigned # Mac, Intel, signed with your certificate (zip)
+bun run buildWindows       # Windows
+bun run buildDebian        # Debian / Ubuntu
+bun run buildRedhat        # Fedora / Red Hat</code></pre></div>
+<p>They go into <code>dist/app</code>. Mac builds are signed ad hoc (not with a Developer ID), which is enough to run them and for updates to verify them.</p>
+<p>But an ad hoc build is a new app to macOS each time: it asks again to let Mini use its keychain key (passwords and cookies), and for permissions in System Settings. The <strong>Signed</strong> builds sign with a certificate in your keychain instead, so <strong>Always Allow</strong> and those permissions carry over from one build to the next. They use the first <strong>Developer ID Application</strong> certificate, or else the first <strong>Apple Development</strong> one (Xcode › Settings › Accounts makes one). To choose, set <code>MINI_SIGN_IDENTITY</code> to the certificate's name or its SHA-1, as <code>security find-identity -v -p codesigning</code> lists them.</p>
+</section>
+
+        <section id="how-the-code-is-laid-out">
+<h2><a class="anchor" href="#how-the-code-is-laid-out" aria-label="Link to this section">#</a>How the code is laid out</h2>
+<p>Mini is an <a href="https://www.electronjs.org">Electron</a> app. The parts:</p>
+<div class="table"><table><thead><tr><th>Where</th><th>What</th></tr></thead><tbody><tr><td><code>main/</code></td><td>The main process: windows, the page views, menus, downloads, extensions, the updater (<code>miniUpdater.js</code>), Mini's own dialogs and the <code>mini://</code> protocol. Bundled into <code>main.build.js</code>.</td></tr><tr><td><code>js/</code></td><td>The browser UI, the page behind every window that draws the tabs, the address field and the popovers. Bundled into <code>dist/bundle.js</code>.</td></tr><tr><td><code>js/navbar/</code></td><td>The tab bar and everything in it: tabs, the bookmarks, extensions and downloads popovers, the update card.</td></tr><tr><td><code>js/preload/</code></td><td>What runs inside web pages: password fill, reader detection, translation, and the bridges for Mini's own pages.</td></tr><tr><td><code>pages/</code></td><td>Mini's own pages: Settings, Bookmarks, History, Downloads, the new tab page and more.</td></tr><tr><td><code>css/</code></td><td>The browser UI's styles.</td></tr><tr><td><code>localization/</code></td><td>Every piece of text, in each language; <code>en-US.json</code> is the source.</td></tr><tr><td><code>scripts/</code></td><td>Building and packaging.</td></tr><tr><td><code>ext/</code></td><td>Third-party code and data Mini includes: filter lists, icons, translation models.</td></tr></tbody></table></div>
+<p>To change a piece of text, edit <code>localization/languages/en-US.json</code>. Icons are drawn with <a href="https://hugeicons.com">Hugeicons</a> (see <a href="https://github.com/minie-labs/mini/blob/main/NOTICE">NOTICE</a>); <code>scripts/buildIcons.mjs</code> turns them into Mini's icon set.</p>
+<p>Mini is built on <a href="https://github.com/minbrowser/min">Min</a> and licensed under the <a href="https://github.com/minie-labs/mini/blob/main/LICENSE.txt">Apache License 2.0</a>.</p>
+</section>
+
+        <div class="doc-end">
+          <p><strong>Something missing, or not as it says?</strong> Mini changes often, and the guide follows.</p>
+          <a class="button quiet" href="https://github.com/minie-labs/mini/issues/new">Tell us</a>
+        </div>
+      </article>
+    </div>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <span>Mini is built on <a href="https://github.com/minbrowser/min">Min</a>, and like it is open source under the Apache License 2.0.</span>
+      <nav>
+        <a href="../">Home</a>
+        <a href="../releases/">Release notes</a>
+        <a href="https://github.com/minie-labs/mini">Source</a>
+        <a href="https://github.com/minie-labs/mini/issues/new">Feedback</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="../assets/guide.js"></script>
+</body>
+</html>

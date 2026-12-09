@@ -917,3 +917,667 @@ dialog .note a {
 .shot picture {
   display: block;
 }
+
+/* the guide (guide/): the parts as cards, then the contents beside the text, as Mini's Settings has its sections */
+
+.guide-page {
+  --toc-width: 232px;
+}
+
+html:has(.guide-page) {
+  scroll-padding-top: 76px;
+}
+
+.guide-head {
+  padding: 64px 0 8px;
+}
+
+.guide-head h1 {
+  font-size: clamp(36px, 5.4vw, 52px);
+}
+
+.guide-head .lede {
+  margin: 14px 0 0;
+  max-width: 600px;
+}
+
+.guide-cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 40px;
+}
+
+.guide-card {
+  display: grid;
+  grid-template-columns: 36px 1fr;
+  grid-template-rows: auto auto;
+  column-gap: 14px;
+  align-items: center;
+  padding: 16px 18px;
+  border-radius: 18px;
+  background: var(--ground);
+  box-shadow: 0 0 0 0.8px var(--hairline);
+  text-decoration: none;
+  transition: background 0.15s, box-shadow 0.15s, transform 0.2s cubic-bezier(0.2, 0.9, 0.25, 1);
+}
+
+.guide-card:hover {
+  background: var(--card);
+  transform: translateY(-1px);
+}
+
+.guide-card svg {
+  grid-row: span 2;
+  width: 36px;
+  height: 36px;
+  padding: 8px;
+  border-radius: 10px;
+  background: var(--wash);
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.guide-card strong {
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.guide-card span {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+.guide {
+  display: grid;
+  grid-template-columns: var(--toc-width) minmax(0, 1fr);
+  gap: 56px;
+  align-items: start;
+  padding: 48px 0 80px;
+}
+
+/* the contents: kept in view, the section being read marked as Mini marks the tab you're on */
+
+.toc {
+  position: sticky;
+  top: 76px;
+  max-height: calc(100vh - 96px);
+  overflow: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: none;
+  margin: 0 -8px;
+  padding: 0 8px 24px;
+}
+
+.toc::-webkit-scrollbar {
+  display: none;
+}
+
+.toc-box > summary {
+  display: none;
+}
+
+.toc-find {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 36px;
+  margin-bottom: 18px;
+  padding: 0 8px 0 11px;
+  border-radius: 10px;
+  background: var(--card);
+  box-shadow: 0 0 0 0.8px var(--hairline), 0 6px 10px -4px var(--ground);
+  cursor: text;
+}
+
+.toc-find:focus-within {
+  box-shadow: 0 0 0 1.6px var(--focus-ring);
+}
+
+.toc-find svg {
+  flex: none;
+  width: 15px;
+  height: 15px;
+  fill: none;
+  stroke: var(--muted);
+  stroke-width: 1.5;
+  stroke-linecap: round;
+}
+
+.toc-find input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  outline: 0;
+  background: none;
+  color: var(--ink);
+  font: inherit;
+  font-size: 14px;
+}
+
+.toc-find input::placeholder {
+  color: var(--muted);
+}
+
+.toc-find input::-webkit-search-cancel-button {
+  display: none;
+}
+
+.toc-find kbd {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.toc-find:focus-within kbd {
+  visibility: hidden;
+}
+
+.toc-group {
+  margin-bottom: 18px;
+}
+
+.toc-group > p {
+  margin: 0 0 4px;
+  padding: 0 10px;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+.toc-list a {
+  display: block;
+  margin: 1px 0;
+  padding: 5px 10px;
+  border-radius: 8px;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.35;
+  text-decoration: none;
+  transition: background 0.15s, color 0.15s;
+}
+
+.toc-list a:hover {
+  color: var(--ink);
+  background: var(--hover);
+}
+
+.toc-list a.sub {
+  display: none;
+  padding-left: 22px;
+  font-size: 13px;
+}
+
+/* a section's own headings show while it's the one being read, or when they're what's found */
+.toc-list a.sub.shown,
+.toc-list.finding a.sub {
+  display: block;
+}
+
+.toc-list a.on {
+  color: var(--ink);
+  background: var(--wash);
+  font-weight: 500;
+}
+
+.toc-list a[hidden],
+.toc-list .toc-group[hidden] {
+  display: none !important;
+}
+
+.toc-none {
+  padding: 0 10px;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+/* the text */
+
+.doc {
+  max-width: 720px;
+  font-size: 16px;
+  line-height: 1.65;
+}
+
+.part {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 56px 0 4px;
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+.part:first-child {
+  margin-top: 0;
+}
+
+.part span {
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 8px;
+  background: var(--wash);
+}
+
+.part svg {
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.part::after {
+  content: "";
+  flex: 1;
+  height: 0.8px;
+  background: var(--hairline);
+}
+
+.doc section {
+  padding: 20px 0 12px;
+}
+
+.doc h2 {
+  position: relative;
+  margin: 0 0 14px;
+  font-size: clamp(24px, 3vw, 30px);
+  line-height: 1.15;
+  letter-spacing: -0.022em;
+  font-weight: 600;
+}
+
+.doc h3 {
+  position: relative;
+  margin: 32px 0 10px;
+  font-size: 18px;
+  letter-spacing: -0.012em;
+  font-weight: 600;
+}
+
+.anchor {
+  position: absolute;
+  left: -0.95em;
+  width: 0.95em;
+  color: var(--faint);
+  font-weight: 400;
+  text-decoration: none;
+  opacity: 0;
+  transition: opacity 0.15s;
+}
+
+.doc h2:hover .anchor,
+.anchor:focus-visible {
+  opacity: 1;
+}
+
+.doc p,
+.doc ul,
+.doc ol {
+  margin: 0 0 14px;
+}
+
+.doc ul,
+.doc ol {
+  padding-left: 22px;
+}
+
+.doc li {
+  margin: 6px 0;
+  padding-left: 2px;
+}
+
+.doc li::marker {
+  color: var(--faint);
+}
+
+.doc ol li::marker {
+  color: var(--muted);
+  font-size: 0.9em;
+  font-weight: 600;
+}
+
+.doc li > ul {
+  margin: 6px 0 0;
+}
+
+.doc a {
+  text-decoration-color: var(--faint);
+  text-underline-offset: 2.5px;
+  text-decoration-thickness: 1px;
+  transition: text-decoration-color 0.15s;
+}
+
+.doc a:hover {
+  text-decoration-color: currentColor;
+}
+
+.doc strong {
+  font-weight: 600;
+}
+
+.doc code {
+  padding: 1.5px 5px;
+  border-radius: 5px;
+  background: var(--wash);
+  font-family: ui-monospace, "SF Mono", Menlo, monospace;
+  font-size: 0.84em;
+  overflow-wrap: anywhere;
+}
+
+.doc kbd {
+  min-width: 0;
+  padding: 0 6px;
+  border-radius: 6px;
+  box-shadow: 0 1px 0 var(--hairline);
+  font-family: -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+  font-size: 0.82em;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+}
+
+/* tables, in a card of their own that scrolls sideways when narrow */
+
+.table {
+  margin: 18px 0 22px;
+  overflow-x: auto;
+  border-radius: 14px;
+  box-shadow: 0 0 0 0.8px var(--hairline);
+}
+
+.doc table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14.5px;
+  line-height: 1.5;
+}
+
+.doc th {
+  padding: 10px 16px;
+  background: var(--card);
+  color: var(--muted);
+  font-size: 12.5px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-align: left;
+}
+
+.doc td {
+  padding: 11px 16px;
+  border-top: 0.8px solid var(--hairline);
+  vertical-align: top;
+}
+
+.doc td:first-child {
+  white-space: nowrap;
+}
+
+.doc td:first-child:has(code:only-child) code,
+.doc td:first-child code {
+  white-space: nowrap;
+  overflow-wrap: normal;
+}
+
+.doc tbody tr:hover td {
+  background: var(--hover);
+}
+
+/* the shortcuts as a two-column list of keys */
+#keyboard-shortcuts td:first-child {
+  width: 46%;
+}
+
+/* code, as a card with its language and a copy button */
+
+.code {
+  position: relative;
+  margin: 18px 0 22px;
+  border-radius: 14px;
+  background: var(--card);
+  box-shadow: 0 0 0 0.8px var(--hairline);
+}
+
+.code pre {
+  margin: 0;
+  padding: 16px 18px;
+  overflow-x: auto;
+  font-family: ui-monospace, "SF Mono", Menlo, monospace;
+  font-size: 13px;
+  line-height: 1.6;
+  tab-size: 2;
+}
+
+.code pre code {
+  padding: 0;
+  background: none;
+  font-size: inherit;
+  overflow-wrap: normal;
+}
+
+.copy {
+  position: absolute;
+  top: 9px;
+  right: 9px;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 26px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: 13px;
+  background: var(--ground);
+  box-shadow: 0 0 0 0.8px var(--hairline);
+  color: var(--muted);
+  font: inherit;
+  font-size: 12px;
+  opacity: 0;
+  transition: opacity 0.15s, color 0.15s;
+}
+
+.code:hover .copy,
+.copy:focus-visible,
+.copy.done {
+  opacity: 1;
+}
+
+.copy:hover {
+  color: var(--ink);
+}
+
+.copy svg {
+  width: 13px;
+  height: 13px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+@media (hover: none) {
+  .copy {
+    opacity: 1;
+  }
+}
+
+/* a section arrived at by its link: a moment's mark, as Settings marks a found option */
+
+.doc section.arrived > h2,
+.doc h3.arrived {
+  animation: arrived 1.6s ease-out;
+}
+
+@keyframes arrived {
+  0%, 30% {
+    background: var(--wash);
+    box-shadow: 0 0 0 8px var(--wash);
+    border-radius: 6px;
+  }
+
+  100% {
+    background: transparent;
+    box-shadow: 0 0 0 8px transparent;
+  }
+}
+
+.doc-end {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 24px;
+  margin-top: 48px;
+  padding: 20px 22px;
+  border-radius: 18px;
+  background: var(--card);
+}
+
+.doc-end p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 14.5px;
+}
+
+.doc-end strong {
+  color: var(--ink);
+}
+
+@media (max-width: 960px) {
+  html:has(.guide-page) {
+    scroll-padding-top: 132px;
+  }
+
+  .guide-cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .guide {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 8px;
+    padding-top: 32px;
+  }
+
+  /* the contents fold into a card at the top, under the bar */
+  .toc {
+    position: sticky;
+    top: 56px;
+    z-index: 4;
+    max-height: none;
+    overflow: visible;
+    margin: 0 -24px;
+    padding: 8px 24px;
+    background: color-mix(in srgb, var(--ground) 86%, transparent);
+    -webkit-backdrop-filter: saturate(1.4) blur(16px);
+    backdrop-filter: saturate(1.4) blur(16px);
+  }
+
+  .toc-box {
+    border-radius: 14px;
+    background: var(--ground);
+    box-shadow: 0 0 0 0.8px var(--hairline);
+  }
+
+  .toc-box[open] {
+    box-shadow: var(--shadow);
+  }
+
+  .toc-box > summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 44px;
+    padding: 0 16px;
+    font-size: 14px;
+    font-weight: 500;
+    list-style: none;
+    cursor: default;
+  }
+
+  .toc-box > summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .toc-box > summary::after {
+    content: "";
+    width: 7px;
+    height: 7px;
+    border-right: 1.5px solid var(--muted);
+    border-bottom: 1.5px solid var(--muted);
+    transform: translateY(-2px) rotate(45deg);
+    transition: transform 0.2s;
+  }
+
+  .toc-box[open] > summary::after {
+    transform: translateY(2px) rotate(-135deg);
+  }
+
+  .toc-box .current {
+    margin-left: auto;
+    margin-right: 14px;
+    color: var(--muted);
+    font-weight: 400;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+
+  .toc-find {
+    position: static;
+    margin: 0 10px 12px;
+  }
+
+  .toc-find kbd {
+    display: none;
+  }
+
+  .toc-list {
+    max-height: min(60vh, 520px);
+    overflow: auto;
+    padding: 0 6px 10px;
+  }
+
+  .anchor {
+    display: none;
+  }
+
+  .doc {
+    max-width: none;
+  }
+}
+
+@media (max-width: 560px) {
+  .guide-cards {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .guide-head {
+    padding-top: 40px;
+  }
+
+  .doc td:first-child {
+    white-space: normal;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .guide-card,
+  .doc section.arrived > h2,
+  .doc h3.arrived {
+    transition: none;
+    animation: none;
+  }
+}
