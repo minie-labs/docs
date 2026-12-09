@@ -568,3 +568,7 @@ dialog .note a {
 .keys {
   white-space: nowrap;
 }
+
+.split picture {
+  display: block;
+}
