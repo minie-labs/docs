@@ -4,14 +4,17 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Not found · Mini</title>
-  <link rel="icon" href="/docs/assets/favicon.png">
-  <link rel="stylesheet" href="/docs/assets/site.css">
+  <!-- shown for any missing address, at any depth: its links start from the site's own root, which is
+       /docs/ on GitHub Pages (minie-labs.github.io/docs) and / everywhere else (mini.pages.dev) -->
+  <script>document.write('<base href="' + (location.hostname.endsWith('github.io') ? '/docs/' : '/') + '">')</script>
+  <link rel="icon" href="assets/favicon.png">
+  <link rel="stylesheet" href="assets/site.css">
 </head>
 <body>
   <main class="closing wrap" style="border: 0">
     <h2>Nothing here.</h2>
     <p>This page doesn't exist, or has moved.</p>
-    <div class="actions"><a class="button" href="/docs/">Mini's home page</a></div>
+    <div class="actions"><a class="button" href="./">Mini's home page</a></div>
   </main>
 </body>
 </html>
