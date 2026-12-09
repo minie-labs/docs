@@ -2,9 +2,10 @@
 The Download buttons (class "download"): the right file of Mini's newest release, from GitHub.
 
 Without this script (or if GitHub can't be reached) a button is a plain link to the releases page. With
-it, a click asks which file fits: on a Mac, Apple Silicon or Intel (a page can't reliably tell which), on
-Windows the installer, on Linux the .deb or the .rpm; then how to install it. Elsewhere, the releases page.
-The newest release is the newest full one, or the newest candidate while there's none yet.
+it, a click opens a small card: a row of buttons, one per file that fits (on a Mac, Apple Silicon or
+Intel, since a page can't reliably tell which; on Windows the installer; on Linux the .deb or the .rpm),
+a line on installing, and a link to every download. Elsewhere, the releases page. The newest release is
+the newest full one, or the newest candidate while there's none yet.
 */
 ;(function () {
   const repo = 'minie-labs/mini'
@@ -39,57 +40,58 @@ The newest release is the newest full one, or the newest candidate while there's
     return Math.round(bytes / 1048576) + ' MB'
   }
 
-  // the dialog, made once
+  // the card, made once: a close button, a title, a line, a row of buttons (the likeliest one filled),
+  // how to install and a link to everything
   let dialog = null
-  function show (title, text, choices, steps) {
+  function show (title, text, choices, note) {
     if (!dialog) {
       dialog = document.createElement('dialog')
       dialog.addEventListener('click', e => { if (e.target === dialog) dialog.close() })
       document.body.appendChild(dialog)
     }
     dialog.textContent = ''
+
+    const close = document.createElement('button')
+    close.className = 'close'
+    close.type = 'button'
+    close.setAttribute('aria-label', 'Close')
+    close.innerHTML = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg>'
+    close.addEventListener('click', () => dialog.close())
+
     const h = document.createElement('h3')
     h.textContent = title
     const p = document.createElement('p')
     p.textContent = text
-    dialog.append(h, p)
+    dialog.append(close, h, p)
 
-    const list = document.createElement('div')
-    list.className = 'choices'
-    choices.forEach(function (c) {
+    const row = document.createElement('div')
+    row.className = 'choices'
+    choices.forEach(function (c, i) {
       const a = document.createElement('a')
-      a.className = 'choice'
+      a.className = 'button small' + (i === 0 ? '' : ' quiet')
       a.href = c.href
-      const name = document.createElement('span')
-      name.textContent = c.label
-      const detail = document.createElement('span')
-      detail.textContent = c.detail || ''
-      a.append(name, detail)
-      list.appendChild(a)
+      a.textContent = c.label
+      if (c.detail) {
+        const s = document.createElement('span')
+        s.className = 'size'
+        s.textContent = c.detail
+        a.appendChild(s)
+      }
+      row.appendChild(a)
     })
-    dialog.appendChild(list)
+    dialog.appendChild(row)
 
-    if (steps && steps.length) {
-      const ol = document.createElement('ol')
-      ol.className = 'steps'
-      steps.forEach(s => {
-        const li = document.createElement('li')
-        li.textContent = s
-        ol.appendChild(li)
-      })
-      dialog.appendChild(ol)
-    }
-
-    const end = document.createElement('div')
-    end.className = 'end'
+    const foot = document.createElement('p')
+    foot.className = 'note'
+    if (note) foot.append(note + ' ')
     const all = document.createElement('a')
-    all.className = 'button quiet'
     all.href = releasesPage
     all.textContent = 'All downloads'
-    end.appendChild(all)
-    dialog.appendChild(end)
+    foot.appendChild(all)
+    dialog.appendChild(foot)
 
     dialog.showModal()
+    close.blur()
   }
 
   function choice (release, label, test) {
@@ -106,31 +108,23 @@ The newest release is the newest full one, or the newest candidate while there's
       location.href = releasesPage
       return
     }
-    const version = release.tag_name.replace(/^v/, '')
+    const title = 'Download Mini ' + release.tag_name.replace(/^v/, '')
     if (where === 'mac') {
-      show('Download Mini ' + version, 'Choose the one for your Mac. Not sure? Apple menu › About This Mac: a chip named M1 or later is Apple Silicon.', [
+      show(title, 'A chip named M1 or later is Apple Silicon (Apple menu › About This Mac).', [
         choice(release, 'Apple Silicon', /mac-arm64\.dmg$/),
         choice(release, 'Intel', /mac-x86\.dmg$/)
-      ].filter(Boolean), [
-        'Open the disk image and drag Mini onto Applications.',
-        'The first time, right-click Mini and choose Open.',
-        'After that, Mini updates itself.'
-      ])
+      ].filter(Boolean), 'Drag Mini onto Applications; the first time, right-click it and choose Open.')
     } else if (where === 'windows') {
-      show('Download Mini ' + version, 'The installer for Windows.', [
+      show(title, 'The installer for your PC.', [
         choice(release, 'Windows', /^mini-[\d.]+(-[\w.]+)?-setup\.exe$/),
         choice(release, 'Windows on Arm', /arm64-setup\.exe$/)
-      ].filter(Boolean), [
-        'Run the installer, then open Mini from the Start menu.'
-      ])
+      ].filter(Boolean), 'Run it, then open Mini from the Start menu.')
     } else {
-      show('Download Mini ' + version, 'Choose the package for your Linux.', [
-        choice(release, 'Debian, Ubuntu (.deb)', /amd64\.deb$/),
-        choice(release, 'Debian, Ubuntu on Arm (.deb)', /arm64\.deb$/),
-        choice(release, 'Fedora, Red Hat (.rpm)', /\.rpm$/)
-      ].filter(Boolean), [
-        'Install it with your package manager: sudo apt install ./mini-….deb, or sudo dnf install ./mini-….rpm'
-      ])
+      show(title, 'Debian and Ubuntu take the .deb; Fedora and Red Hat the .rpm.', [
+        choice(release, '.deb', /amd64\.deb$/),
+        choice(release, '.deb (Arm)', /arm64\.deb$/),
+        choice(release, '.rpm', /\.rpm$/)
+      ].filter(Boolean), 'Install it with apt or dnf.')
     }
   }
 

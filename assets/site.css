@@ -365,10 +365,11 @@ footer a:hover {
 /* the download choice (assets/download.js): Mini's own card, over a dimmed page */
 
 dialog {
-  width: min(420px, 100% - 32px);
-  padding: 24px;
+  position: relative;
+  width: min(400px, 100% - 32px);
+  padding: 22px 22px 18px;
   border: 0;
-  border-radius: 18px;
+  border-radius: 16px;
   background: var(--ground);
   color: var(--ink);
   box-shadow: var(--shadow);
@@ -378,57 +379,81 @@ dialog::backdrop {
   background: rgba(0, 0, 0, 0.28);
 }
 
+dialog .close {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  width: 28px;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border: 0;
+  border-radius: 14px;
+  background: transparent;
+  color: var(--muted);
+}
+
+dialog .close:hover {
+  background: var(--hover);
+  color: var(--ink);
+}
+
+dialog .close svg {
+  width: 14px;
+  height: 14px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+}
+
 dialog h3 {
-  margin: 0 0 4px;
-  font-size: 17px;
+  margin: 0 32px 2px 0;
+  font-size: 16px;
   font-weight: 600;
+  letter-spacing: -0.01em;
 }
 
 dialog p {
-  margin: 0 0 18px;
+  margin: 0;
   color: var(--muted);
-  font-size: 14px;
+  font-size: 13.5px;
+  line-height: 1.45;
 }
 
 .choices {
   display: flex;
-  flex-direction: column;
-  gap: 2px;
-  margin: 0 0 18px;
-  padding: 4px;
-  border-radius: 12px;
-  background: var(--card);
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 16px 0 14px;
 }
 
-.choice {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  padding: 10px 12px;
-  border-radius: 9px;
-  text-decoration: none;
+.button.small {
+  height: 34px;
+  padding: 0 14px;
+  border-radius: 17px;
+  font-size: 13.5px;
 }
 
-.choice:hover {
-  background: var(--hover);
+.button.small.quiet {
+  border: 1px solid var(--hairline);
 }
 
-.choice span:last-child {
-  color: var(--muted);
-  font-size: 13px;
+.button .size {
+  opacity: 0.6;
+  font-weight: 400;
+  font-size: 12px;
 }
 
-dialog .steps {
-  margin: 0 0 18px;
-  padding-left: 20px;
-  color: var(--muted);
-  font-size: 14px;
+dialog .note {
+  font-size: 12.5px;
 }
 
-dialog .end {
-  display: flex;
-  justify-content: flex-end;
+dialog .note a {
+  color: var(--ink);
+  white-space: nowrap;
 }
 
 /* release notes (releases/) */
