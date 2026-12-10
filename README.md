@@ -11,6 +11,10 @@ The site for [Mini](https://github.com/minie-labs/mini), served by GitHub Pages 
 - `assets/download.js`: the Download buttons. They offer the right file of the newest release (newest full one, else
   the newest candidate) for the Mac, Windows or Linux it's opened on, so they never need updating for a new version.
 - `assets/`: Mini's icon and screenshots, made smaller from `mini/icons` and `mini/screenshots`.
+- `config/youtube.json`: what Mini's YouTube ad-free playback goes by, read by every Mini within six hours after
+  it changes (`mini/main/youtubeConfig.js` says what each value is). When YouTube changes its parameters, change
+  them here and push: no new Mini needed. Keep `schema` at 1 and the values' form; one that's wrong is passed over.
+  `askAdFree: false` turns the ad-free asking off, if it starts getting videos refused.
 
 ## Trying it
 
