@@ -325,8 +325,9 @@ h1 .soft {
   display: inline-block;
   overflow: hidden;
   white-space: nowrap;
-  max-width: 8ch;
-  animation: typing 5s steps(8) infinite;
+  /* "weather", one letter a step (it's about 6ch wide in this font) */
+  max-width: 6.3ch;
+  animation: typing 5s steps(7) infinite;
 }
 
 .mini-input .caret {
@@ -381,7 +382,7 @@ h1 .soft {
 
 @keyframes typing {
   0% { max-width: 0; }
-  45%, 85% { max-width: 8ch; }
+  45%, 85% { max-width: 6.3ch; }
   100% { max-width: 0; }
 }
 
