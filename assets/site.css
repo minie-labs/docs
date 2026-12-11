@@ -914,6 +914,17 @@ dialog .note a {
   display: block;
 }
 
+/* the picture first, the words after (still words first on a phone) */
+@media (min-width: 761px) {
+  .split.flip {
+    grid-template-columns: 1.5fr 1fr;
+  }
+
+  .split.flip picture {
+    order: -1;
+  }
+}
+
 .shot picture {
   display: block;
 }
