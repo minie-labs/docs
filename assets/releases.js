@@ -1,11 +1,10 @@
 /*
-Release notes (releases/): Mini's releases from GitHub, newest first, each with its notes. ?n= says how
-many (10 unless given). The notes are Markdown; they're shown through a small converter that escapes
+Release notes (releases/): Mini's releases from GitHub, newest first (by when each was published), each with
+its notes. ?n= says how many (10 unless given, at most 50). The notes are Markdown; they're shown through a small converter that escapes
 everything first and only then adds headings, lists, emphasis, code and links (http and https only), so
 nothing in a release's text can put markup or script in the page.
 */
 ;(function () {
-  const repo = 'minie-labs/mini'
   const box = document.getElementById('releases')
   const count = Math.min(Math.max(parseInt(new URLSearchParams(location.search).get('n'), 10) || 10, 1), 50)
 
@@ -118,13 +117,12 @@ nothing in a release's text can put markup or script in the page.
     })
   }
 
-  fetch('https://api.github.com/repos/' + repo + '/releases?per_page=' + count)
-    .then(r => {
-      if (!r.ok) throw new Error(r.status)
-      return r.json()
-    })
-    .then(list => render(list.filter(r => !r.draft).slice(0, count)))
-    .catch(function () {
-      box.innerHTML = '<p class="empty">Couldn\'t reach GitHub just now. The notes are on <a href="https://github.com/minie-labs/mini/releases">GitHub</a>.</p>'
-    })
+  // newest first, by when each was published (assets/download.js, which this page loads first, asks GitHub)
+  const releases = window.miniReleases ? window.miniReleases() : Promise.resolve(null)
+  releases.then(function (list) {
+    if (!list) throw new Error('unreachable')
+    render(list.slice(0, count))
+  }).catch(function () {
+    box.innerHTML = '<p class="empty">Couldn\'t reach GitHub just now. The notes are on <a href="https://github.com/minie-labs/mini/releases">GitHub</a>.</p>'
+  })
 })()

@@ -20,16 +20,29 @@ the newest full one, or the newest candidate while there's none yet.
     return null
   }
 
-  let releasePromise = null
-  function newestRelease () {
-    if (!releasePromise) {
-      releasePromise = fetch('https://api.github.com/repos/' + repo + '/releases?per_page=20')
-        .then(r => (r.ok ? r.json() : []))
-        .then(list => list.filter(r => !r.draft))
-        .then(list => list.find(r => !r.prerelease) || list[0] || null)
+  /*
+  Mini's published releases, newest first, asked of GitHub once a page (the release notes use this too,
+  assets/releases.js: one request, not two, of the 60 an hour GitHub gives each visitor). Sorted here by when
+  each was published: GitHub lists them by when each was made, and a release made before the one before it
+  (rc.10 under rc.9) left the site naming the older one. null if GitHub can't be reached.
+  */
+  let listPromise = null
+  window.miniReleases = function () {
+    if (!listPromise) {
+      listPromise = fetch('https://api.github.com/repos/' + repo + '/releases?per_page=50')
+        .then(r => {
+          if (!r.ok) throw new Error(r.status)
+          return r.json()
+        })
+        .then(list => list
+          .filter(r => !r.draft && r.published_at)
+          .sort((a, b) => Date.parse(b.published_at) - Date.parse(a.published_at)))
         .catch(() => null)
     }
-    return releasePromise
+    return listPromise
+  }
+  function newestRelease () {
+    return window.miniReleases().then(list => (list ? list.find(r => !r.prerelease) || list[0] || null : null))
   }
 
   function asset (release, test) {
