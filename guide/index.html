@@ -104,7 +104,6 @@
 <p><strong>On a Mac</strong>, open the disk image and drag Mini onto Applications. Mini isn't notarized by Apple yet, so the first time you open it macOS says it can't check it: right-click Mini in Applications and choose <strong>Open</strong>, then <strong>Open</strong> again. You only do this once. If macOS instead says Mini is damaged, run this in Terminal and open it again:</p>
 <div class="code"><pre data-lang="bash"><code>xattr -dr com.apple.quarantine /Applications/Mini.app</code></pre></div>
 <p>Updates after that install themselves (see <a href="#updates">Updates</a>), and macOS won't ask again.</p>
-<p><strong>Coming from Air</strong>, Mini's earlier name: the first time Mini opens it brings over everything Air had (settings, history, bookmarks, open tabs, extensions and saved passwords), along with the keychain key those are locked with, so you stay signed in to your sites. macOS may ask once to let Mini read that key. Air's own copy is left as it was.</p>
 </section>
 
         <section id="the-window">
