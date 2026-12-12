@@ -7,14 +7,14 @@
   <meta name="description" content="What's new in each version of Mini.">
   <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#1c1c1c" media="(prefers-color-scheme: dark)">
-  <link rel="icon" href="../assets/favicon.png" sizes="96x96" type="image/png">
-  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="icon" id="favicon" href="../assets/favicon.png" type="image/png">
+  <script>/* the fox dark on a light tab bar, white on a dark one, following the theme as it changes */(function () { var l = document.getElementById("favicon"), m = matchMedia("(prefers-color-scheme: dark)"); function set() { l.href = l.href.replace(/favicon(-dark)?\.png$/, m.matches ? "favicon-dark.png" : "favicon.png") } set(); m.addEventListener("change", set) })()</script>
   <link rel="stylesheet" href="../assets/site.css">
 </head>
 <body>
   <header class="bar">
     <div class="wrap">
-      <a class="brand" href="../">
+      <a class="brand" href="https://minibrowser.app">
         <img class="icon-light" src="../assets/icon-light.png" alt="">
         <img class="icon-dark" src="../assets/icon-dark.png" alt="">
         Mini
